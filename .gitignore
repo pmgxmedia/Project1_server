@@ -2,6 +2,7 @@ node_modules/
 .npm-cache/
 .env
 .env.*
+!.env.example
 .vscode/
 npm-debug.log*
 yarn-debug.log*

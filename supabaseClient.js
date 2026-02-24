@@ -96,4 +96,5 @@ const supabase = isConfigured
       }
     };
 
+supabase.isConfigured = isConfigured;
 module.exports = supabase;
