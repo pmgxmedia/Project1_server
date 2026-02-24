@@ -2,6 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const bodyParser = require('body-parser');
+const supabase = require('./supabaseClient');
 const apiRoutes = require('./routes/api');
 const deliveryRoutes = require('./routes/delivery');
 const serviceDeliveryRoutes = require('./routes/serviceDelivery');
@@ -15,6 +16,15 @@ app.use(bodyParser.urlencoded({ extended: true }));
 
 app.get('/', (req, res) => {
   res.json({ ok: true, service: 'TradeStack Backend' });
+});
+
+// Health-check: reports whether Supabase is properly configured
+app.get('/api/status', (req, res) => {
+  res.json({
+    ok: true,
+    supabase: supabase.isConfigured ? 'connected' : 'not configured',
+    mode: supabase.isConfigured ? 'live' : 'mock',
+  });
 });
 
 app.use('/api', apiRoutes);
