@@ -60,23 +60,38 @@ Expected output when configured correctly:
 
 If you see `"supabase":"not configured"` the `.env` file is missing or still contains placeholder values.
 
-## Production deployment
+## Production deployment on Render.com
 
-1. Ensure `.env` is configured with your production Supabase credentials (same steps as Quick start above).
+The server is configured for Render via `render.yaml`. Environment variables must be set in the **Render Dashboard** — do NOT use a `.env` file in production.
 
-2. Install dependencies:
+### Steps
 
-	```bash
-	npm install
-	```
+1. Push this repository to GitHub (if not already done).
 
-3. Start the server:
+2. In [Render Dashboard](https://dashboard.render.com/), create a new **Web Service** and connect your GitHub repository.
 
-	```bash
-	npm start
-	```
+3. Render will detect `render.yaml` automatically. Before deploying, go to your service's **Environment** tab and add:
 
-4. Point your frontend or API clients at your deployed server URL, for example: `https://your-domain.com/api`.
+   | Key | Value |
+   |---|---|
+   | `SUPABASE_URL` | Supabase Dashboard → Project Settings → API → **Project URL** |
+   | `SUPABASE_SERVICE_KEY` | Supabase Dashboard → Project Settings → API → **service_role** key |
+
+4. Click **Deploy** (or **Manual Deploy → Deploy latest commit**).
+
+5. Confirm Supabase is live — open your service URL and check:
+
+   ```
+   GET https://<your-render-service>.onrender.com/api/status
+   ```
+
+   You should see:
+
+   ```json
+   {"ok":true,"supabase":"connected","mode":"live"}
+   ```
+
+   If you still see `"not configured"`, verify the environment variables are saved and **redeploy** the service.
 
 ## Notes
 

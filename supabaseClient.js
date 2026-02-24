@@ -11,13 +11,20 @@ if (!isConfigured) {
   console.warn('\n⚠️  WARNING: Supabase is not configured!');
   console.warn('The server will run in MOCK MODE with limited functionality.');
   console.warn('\nTo enable full features:');
-  console.warn('  1. Copy .env.example to .env in the project root:');
-  console.warn('       Unix/macOS:  cp .env.example .env');
-  console.warn('       Windows:     copy .env.example .env');
-  console.warn('  2. Open .env and replace the placeholder values with your real credentials:');
-  console.warn('       SUPABASE_URL    → Project Settings > API > Project URL');
-  console.warn('       SUPABASE_SERVICE_KEY → Project Settings > API > service_role key');
-  console.warn('  3. Restart the server.\n');
+  console.warn('\n  LOCAL DEVELOPMENT:');
+  console.warn('    1. Copy .env.example to .env in the project root:');
+  console.warn('         Unix/macOS/Linux:  cp .env.example .env');
+  console.warn('         Windows:     copy .env.example .env');
+  console.warn('    2. Open .env and replace the placeholder values with your real credentials:');
+  console.warn('         SUPABASE_URL         → Supabase Dashboard > Project Settings > API > Project URL');
+  console.warn('         SUPABASE_SERVICE_KEY → Supabase Dashboard > Project Settings > API > service_role key');
+  console.warn('    3. Restart the server.');
+  console.warn('\n  RENDER.COM (or other hosted platform):');
+  console.warn('    Set the following environment variables in your Render service dashboard:');
+  console.warn('      Render Dashboard > Your Service > Environment > Add Environment Variable');
+  console.warn('         SUPABASE_URL         → your Supabase Project URL');
+  console.warn('         SUPABASE_SERVICE_KEY → your Supabase service_role key');
+  console.warn('    Then redeploy the service.\n');
 }
 
 // Create real client or mock client
