@@ -7,50 +7,79 @@ Features
 - Creates and lists stores, products, orders, invitations
 - Uses Supabase Admin (service role) key to perform server-side actions
 
-Quick start
+## Quick start
 
-1. Copy `.env.example` to `.env` and fill `SUPABASE_URL` and `SUPABASE_SERVICE_KEY` (service_role key)
+### 1. Configure Supabase credentials
 
-2. Install dependencies
+Copy `.env.example` to `.env` in the project root and fill in your real values:
 
+**Unix/macOS/Linux:**
+```bash
+cp .env.example .env
+```
+
+**Windows (PowerShell / CMD):**
 ```powershell
-cd server
+copy .env.example .env
+```
+
+Then open `.env` and replace the placeholder values:
+
+| Variable | Where to find it |
+|---|---|
+| `SUPABASE_URL` | Supabase dashboard → Project Settings → API → **Project URL** |
+| `SUPABASE_SERVICE_KEY` | Supabase dashboard → Project Settings → API → **service_role** key |
+
+> ⚠️ Never expose `SUPABASE_SERVICE_KEY` in client-side code. It has full database access.
+
+### 2. Install dependencies
+
+```bash
 npm install
 ```
 
-3. Run server
+### 3. Run the server
 
-```powershell
+```bash
 npm run dev
 ```
 
-4. The server listens on `http://localhost:4000` by default. API base: `http://localhost:4000/api`
+The server listens on `http://localhost:4000` by default. API base: `http://localhost:4000/api`
 
-Notes
-- Do NOT expose the `SUPABASE_SERVICE_KEY` in client-side code. Use this backend to perform privileged operations.
-- The backend uses `supabase.auth.getUser(token)` to verify incoming Bearer tokens and attach `req.user`.
-- The `supabase/schema.sql` file contains recommended table definitions for your Supabase project. Run it in your Supabase SQL editor.
+### 4. Verify the connection
+
+```bash
+curl http://localhost:4000/api/status
+```
+
+Expected output when configured correctly:
+
+```json
+{"ok":true,"supabase":"connected","mode":"live"}
+```
+
+If you see `"supabase":"not configured"` the `.env` file is missing or still contains placeholder values.
 
 ## Production deployment
 
-1. Ensure `.env` in the server directory is configured with your production Supabase credentials.
-2. Install dependencies (once per environment):
+1. Ensure `.env` is configured with your production Supabase credentials (same steps as Quick start above).
 
-	```powershell
-	cd server
+2. Install dependencies:
+
+	```bash
 	npm install
 	```
 
-3. (Optional) Run the backend build step:
+3. Start the server:
 
-	```powershell
-	npm run build
-	```
-
-4. Start the server in production mode:
-
-	```powershell
+	```bash
 	npm start
 	```
 
-5. Point your frontend or API clients at your deployed server URL, for example: `https://your-domain.com/api`.
+4. Point your frontend or API clients at your deployed server URL, for example: `https://your-domain.com/api`.
+
+## Notes
+
+- The `supabase/schema.sql` file contains recommended table definitions. Run it in your Supabase SQL editor.
+- The backend uses `supabase.auth.getUser(token)` to verify incoming Bearer tokens and attach `req.user`.
+
